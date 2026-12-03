@@ -1,0 +1,91 @@
+/* Обертка контента внутри модалки */
+.auth-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Логотип внутри модалки (пока просто отступ) */
+.auth-modal .logo {
+    justify-content: center;
+    margin-bottom: var(--spacing-4xl);
+}
+
+.auth-modal .logo__image {
+    height: 35px;
+}
+
+.auth-modal .logo__text-svg {
+    height: 23px;
+}
+
+/* Заголовок (Вход / Регистрация) */
+.auth-modal__title {
+    margin-bottom: 24px;
+    font-size: var(--font-size-lg); 
+    font-weight: var(--font-weight-fat);
+    color: var(--color-text-black); 
+    text-align: center;
+}
+
+/* Форма */
+.auth-modal__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: 24px; 
+}
+
+.auth-modal__icon--person {
+    width: 16px;
+    height: 21px;
+}
+
+.auth-modal__icon--envelope {
+    width: 22px;
+    height: 18px;
+}
+
+.auth-modal__icon--key {
+    width: 22px;
+    height: 12px;
+}
+
+/* Кнопка отправки (на всю ширину) */
+.auth-modal__submit {
+    width: 100%;
+    margin-top: var(--spacing-sm); 
+}
+
+/* Кнопка переключения режима */
+.auth-modal__toggle {
+    text-align: center;
+    color: var(--color-text-black);
+    font-size: var(--font-size-md); 
+}
+
+.auth-modal__toggle:hover {
+    color: var(--color-text-hover);
+}
+
+.auth-modal__api-error {
+    background-color: rgba(255, 77, 77, 0.1);
+    color: var(--color-text-error);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .auth-modal .logo__image {
+        height: 29px;
+    }
+
+    .auth-modal .logo__text-svg {
+        height: 19px;
+    }
+}
+
+
+

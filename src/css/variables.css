@@ -1,0 +1,95 @@
+/**
+ * Глобальные CSS-переменные проекта.
+ *
+ * Содержит типографику, цвета, отступы, скругления и тени из макета Figma.
+ * Единый источник токенов дизайна: компоненты используют переменные,
+ * а не «магические» значения — это упрощает поддержку и смену темы.
+ */
+:root {
+    /* Типографика */
+    --font-family-base: 'Play', -apple-system, sans-serif;
+
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-2sm: 16px;
+    --font-size-md: 18px;
+    --font-size-2md: 20px;
+    --font-size-lg: 24px;
+    --font-size-2lg: 32px;
+    --font-size-xl: 40px;
+    --font-size-2xl: 48px;
+
+    --font-weight-normal: 400;
+    --font-weight-fat: 700;
+
+    /* Цвета */
+    --color-text-black: #000000; 
+    --color-text-white: #FFFFFF;
+    --color-text-rank: #6A5DC2;
+    --color-text-hover: #B4A9FF;
+    --color-text-error: #FF7575;
+    --color-text-white-40: rgba(255, 255, 255, 0.4);
+    --color-text-white-50: rgba(255, 255, 255, 0.5);
+    --color-text-white-70: rgba(255, 255, 255, 0.7);
+    --color-text-black-40: rgba(0, 0, 0, 0.4);
+    --color-bg: #FFFFFF;
+    --color-bg-cardGenre: #0A0B0B;
+    --color-bg-50: rgba(255, 255, 255, 0.5);;
+    --color-bg-value: rgba(255, 255, 255, 0.15);
+    --color-bg-secondary: #393B3C;
+    --color-bg-btn-primary: #67A5EB;
+    --color-bg-btn-primary-two: #6A5DC2;
+    --color-bg-btn-secondary: #393B3C;
+    --color-bg-btn-icon: #333333;
+    --color-bg-btn-disabled-primary: #45526E;
+    --color-bg-btn-disabled-secondary: #747474;
+    --color-bg-btn-primary-hover: #85b8f0;
+    --color-bg-btn-secondary-hover: #FFFFFF;
+    --color-bg-high-rating: #A59400;
+    --color-bg-normal-rating: #308E21;
+    --color-bg-average-rating: #777777;
+    --color-bg-low-rating: #C82020;
+    --color-bg-overlay-text: rgba(10, 11, 11, 0.5);
+    --color-bg-overlay-light: rgba(0, 0, 0, 0.5);
+    --color-bg-overlay-dark: rgba(10, 11, 11, 0.9);
+    --color-border-black: #000000;
+    --color-border-white: #FFFFFF;
+    --color-border-hover:#B4A9FF;
+    --color-border-error: #FF7575;
+    --color-border-bottom: #DC5DFC;
+    --color-border-white-25: rgba(255, 255, 255, 0.25);
+    --color-border-white-50: rgba(255, 255, 255, 0.5);
+    --color-border-black-40: rgba(0, 0, 0, 0.4);
+    
+    /* Отступы (кратно 4) */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 12px;
+    --spacing-lg: 16px;
+    --spacing-xl: 20px;
+    --spacing-2xl: 24px;
+    --spacing-3xl: 32px;
+    --spacing-4xl: 40px;
+    --spacing-5xl: 48px;
+    --spacing-6xl: 60px;
+    --spacing-7xl: 64px;
+    --spacing-8xl: 80px;
+    --spacing-xxl: 120px;
+
+    /* Скругления */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-2xl: 28px;
+    --radius-3xl: 50px;
+
+    /* Тени */
+    --shadow-md: 0px 0px 80px 0px rgba(255, 255, 255, 0.33);
+
+    /* Rating */
+    --color-bg-low-rating: #C82020;
+    --color-bg-normal-rating: #777777;
+    --color-bg-high-rating: #308E21; 
+    --color-bg-veryHigh-rating: #A59400;
+}

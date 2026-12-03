@@ -1,0 +1,234 @@
+.header {
+    position: sticky;
+    top: 0;
+    padding: var(--spacing-2xl) 0; 
+    /* min-height: 96px;  */
+    /* background-color: rgba(10, 11, 11, 0.8);  */
+    backdrop-filter: blur(20px); /* <--- Размытие фона (Blur: 20 из Figma) */
+    -webkit-backdrop-filter: blur(20px); /* <--- Для Safari */
+    z-index: 1000;
+}
+
+.header__container {
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 var(--spacing-8xl);
+    
+}
+
+.header__wrapper {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-8xl);
+}
+
+/* Логотип */
+.header__logo-link {
+    flex-shrink: 0;   
+}
+
+/**/
+.header__center {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4xl);
+    width: 100%;      
+}
+
+/* Навигация */
+.header__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4xl); 
+}
+
+.header__search-wrapper {
+    flex: 1; /* <--- Поиск растягивается */
+}
+
+.header__auth-wrapper {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.header__auth {
+    display: flex;
+}
+
+/* Общий стиль для текстовых элементов (ссылки и кнопка "Войти") */
+.header__text-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px; /* Высота как у поиска */
+    border-bottom: 2px solid transparent; /* Для активного состояния */
+    transition: color 0.2s; 
+}
+
+.header__text-link:hover {
+    color: var(--color-border-hover);
+}
+
+.header__text-link--active {
+    border-bottom-color: var(--color-border-bottom); /* Фиолетовая линия */
+}
+
+/* Мобильные иконки (по умолчанию скрыты) */
+.header__mobile-actions {
+    display: none;
+}
+
+/* Выпадающее мобильное меню (по умолчанию скрыто) */
+.header__mobile-menu {
+    display: none;
+}
+
+/* Поиск */
+.header__search {
+    flex: 1; /* Растягивается на всё свободное место */
+
+}
+
+@media (max-width: 1400px) {
+    .header {
+        padding: var(--spacing-lg) 0;
+    }
+
+    .header__container {
+        padding: 0 var(--spacing-4xl);
+    }
+
+    .header__center {
+        gap: var(--spacing-4xl);
+    }
+
+    .header__nav {
+        gap: var(--spacing-2xl);
+    }
+
+    .header__text-link {
+        height: 44px;
+        font-size: var(--font-size-2md);
+        line-height: 28px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .header__container {
+        padding: 0 var(--spacing-2xl);
+    }
+
+    .header__center {
+        flex-direction: row-reverse;
+    }
+
+    .header__nav {
+        display: none; /* Скрываем десктопную навигацию */
+    }
+    .header__auth {
+        display: none;
+    }
+
+    /* Показываем мобильные иконки */
+    .header__mobile-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-xl);
+    }
+
+    /* Показываем только меню и пользователя (поиск — поле) */
+    .header__icon-btn--menu {
+        display: flex;
+    }
+    .header__icon-btn--user {
+        display: flex;
+    }
+    .header__icon-btn--search {
+        display: none; /* Поиск — поле, иконка скрыта */
+    }
+
+    /* Выпадающее меню */
+    .header__mobile-menu {
+        position: absolute;
+        top: 81px;
+        right: 45px;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-md);
+        padding: var(--spacing-lg);
+        min-width: 150px;
+        background-color: var(--color-bg-btn-secondary);
+        border-radius: var(--radius-md);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);;
+        z-index: 100;
+    }
+
+    .header__mobile-link {
+        color: var(--color-text-white);
+        text-decoration: none;
+        font-size: var(--font-size-md);
+        padding: var(--spacing-sm) 0;
+    }
+
+    .header__mobile-link--active {
+        color: var(--color-border-hover);
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        min-height: 64px;
+    }
+
+    .header__container {
+        padding: 0 var(--spacing-xl);
+    }
+
+    .header__wrapper {
+        gap: var(--spacing-xl);
+    }
+
+    .header__center {
+        width: 0;
+    }
+    /* Скрываем поле поиска */
+    .header__search-wrapper {
+        display: none;
+    }
+
+    /* Показываем иконку поиска */
+    .header__icon-btn--search {
+        display: flex;
+    }
+
+    /* Стили для иконок */
+    .header__icon-btn {
+        width: 24px;
+        height: 24px;
+    }
+
+    .header__mobile-menu {
+        top: 49px;
+        right: 90px;
+        min-width: 100px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 16px 0;
+    }
+
+}
+
+
+
+
+
+
+
+

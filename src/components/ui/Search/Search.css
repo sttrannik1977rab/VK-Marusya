@@ -1,0 +1,155 @@
+.search {
+    position: relative;
+    width: 100%;
+    /* max-width: 656px; */
+}
+
+.search .input-wrapper {
+    gap: 0;
+}
+
+.search__input {
+    height: 48px;
+}
+
+.search__input .input__field {
+    padding: var(--spacing-md) var(--spacing-lg) var(--spacing-md) 52px;    
+}
+
+/* Обертка для инпута и кнопки очистки */
+.search__input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+/* Кнопка очистки (крестик) внутри поля */
+.search__clear-btn {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.search__results {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-sm);
+    max-width: 559px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-secondary);
+}
+
+.search__result-item {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+}
+
+.search__result-item:hover,
+.search__result-item:focus-visible {
+    border-color: var(--color-border-white-50);
+}
+
+.search__result-poster {
+    width: 40px;
+    height: 52px;
+}
+
+.search__result-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.search__result-info .movie-meta__info {
+    gap: var(--spacing-xs);
+    white-space: normal; /* Разрешаем перенос */
+    overflow-x: visible;  /* Убираем скролл */
+    flex-wrap: wrap;      /* Переносим */
+}
+
+.search__result-title {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-fat);
+    line-height: 24px;
+}
+
+/* Потускнение иконок при наведении на список результатов */
+.search:has(.search__results:hover) .input--dark .input__icon,
+.search:has(.search__results:hover) .search__clear-btn .icon {
+    color: var(--color-text-white-50);
+}
+
+@media (max-width: 1400px) {
+    .search__input {
+        height: 44px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .search-overlay {
+        position: fixed;
+        inset: 0; /* top:0, right:0, bottom:0, left:0 */
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding-top: 16px;
+        background-color: var(--color-bg-overlay-light);
+        z-index: 1000;
+    }
+
+    .search-overlay .search {
+        /* width: 100%; */
+        max-width: 100%;
+        padding: 0 var(--spacing-lg); 
+    }
+
+    .search-input {
+        height: 56px;
+    }
+
+    .search__results {
+        position: static;
+        flex-direction: row;
+        max-width: 100%;
+        padding: var(--spacing-2xl) 0 var(--spacing-2xl) var(--spacing-xl);
+        margin-top: var(--spacing-xs);
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        min-height: auto;
+        /* Скрываем скроллбар (но скролл работает) */
+        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none; /* IE/Edge */
+    }
+
+    .search__results::-webkit-scrollbar {
+        display: none; /* Chrome/Safari/Edge */
+    }
+
+    .search__result-item {
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 0;
+        border: none;
+        flex-shrink: 0; /* <--- Не сжимать */
+        width: 220px;
+    }
+
+    .search__result-poster {
+        width: 158px;
+        height: 206px;
+    }
+
+    .search__result-item .movie-meta {
+        flex-wrap: wrap;
+    }
+}

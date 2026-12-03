@@ -1,0 +1,131 @@
+/* Блок "О фильме" */
+.movie-page {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: var(--spacing-3xl) 0 var(--spacing-xxl);
+}
+
+.movie-page__about {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-7xl);
+}
+
+.movie-page__about-title {
+    font-size: var(--font-size-xl); 
+    font-weight: var(--font-weight-fat);
+    line-height: 48px;
+}
+
+.movie-page__about-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2xl); 
+    list-style: none;
+    padding: 0;
+    margin: 0;  
+}
+
+.movie-page__about-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+}
+
+.movie-page__about-label {
+    font-size: var(--font-size-md);
+    line-height: 24px;
+    white-space: nowrap;
+}
+
+.movie-page__about-value {
+    display: flex;
+    align-items: baseline;
+    flex: 1; /* <--- value растягивается */
+    font-size: var(--font-size-md);
+    line-height: 24px;
+    white-space: nowrap;
+    
+}
+
+.movie-page__about-value::before {
+    content: "";
+    flex: 1;
+    border-bottom: 1px dashed var(--color-text-white-50);
+    margin: 0 8px;
+    max-width: 300px;
+}
+
+.movie-page__heart-icon {
+    width: 20px;
+    height: 19px;
+}
+
+@media (max-width: 1400px) {
+    .movie-page {
+        padding: var(--spacing-3xl) 0 var(--spacing-8xl);;
+    }
+
+    .movie-page__about {
+        gap: var(--spacing-4xl);
+    }
+
+    .movie-page__about-title {
+        font-size: var(--font-size-2lg); 
+        line-height: 40px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .movie-page {
+        padding: var(--spacing-xl) 0 var(--spacing-6xl);;
+    }
+
+    .movie-page__about-title {
+        font-size: var(--font-size-lg); 
+        line-height: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .movie-page {
+        padding: var(--spacing-xl) 0 var(--spacing-4xl);;
+    }
+
+    .movie-page .movie-details__actions {
+        flex-wrap: nowrap;
+    }
+
+    .movie-page .button--primary {
+        width: calc(100% - 80px);
+    }
+
+    .movie-page__about-list {
+        gap: var(--spacing-md);
+    }
+
+    .movie-page__about-item {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .movie-page__about-label {
+        font-size: var(--font-size-sm);
+        line-height: 20px;
+        color: var(--color-text-white-50);
+    }
+
+    .movie-page__about-value::before {
+        content: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .movie-page {
+        padding: 0 0 var(--spacing-3xl);;
+    } 
+
+    
+}
+

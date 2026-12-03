@@ -1,0 +1,14 @@
+.hero__heart-icon {
+    width: 20px;
+    height: 19px;
+}
+
+@media (max-width: 1200px) {
+    .hero .button--primary {
+        width: 100%; 
+    }
+
+    .hero .button--secondary {
+        width: calc(100% - 168px); 
+    }
+}

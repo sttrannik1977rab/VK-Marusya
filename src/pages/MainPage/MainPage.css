@@ -1,0 +1,116 @@
+.main-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4xl);
+    padding: var(--spacing-3xl) 0 var(--spacing-xxl);
+}
+
+/* Сообщение об ошибке */
+.main-page__error {
+    text-align: center;
+    font-size: var(--font-size-lg);
+    color: var(--color-text-error);
+    padding: 100px 0;
+}
+
+.main-page__top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-7xl);
+}
+
+/* Заголовок "Топ 10 фильмов" */
+.main-page__top-title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-fat);
+    line-height: 48px;
+}
+
+/* Сетка для карточек топ-10 (5 в ряд) */
+.main-page__top-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); 
+    gap: var(--spacing-7xl) var(--spacing-4xl); 
+}
+
+@media (max-width: 1400px) {
+    .main-page {
+        padding: var(--spacing-3xl) 0 var(--spacing-8xl);;
+    }
+
+    .main-page__top {
+        gap: var(--spacing-4xl);
+    }
+    .main-page__top-title {
+        font-size: var(--font-size-2lg);
+        line-height: 40px;       
+    }
+
+    .main-page__top-grid {
+        gap: var(--spacing-6xl) var(--spacing-3xl); 
+    }
+}
+
+@media (max-width: 1200px) {
+    .main-page__top-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--spacing-5xl) var(--spacing-3xl);
+    }
+}
+
+@media (max-width: 1024px) {
+    .main-page {
+        padding: var(--spacing-xl) 0 var(--spacing-6xl);;
+    }
+
+    .main-page__top-title {
+        font-size: var(--font-size-lg);
+        line-height: 32px;
+    }
+
+    .main-page__top-grid {
+        grid-template-columns: repeat(3, 1fr); 
+        gap: var(--spacing-4xl) var(--spacing-2xl);
+    }
+}
+
+@media (max-width: 768px) {
+    .main-page {
+        padding: var(--spacing-xl) 0 var(--spacing-4xl);;
+    }
+
+    .main-page__top-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-3xl) var(--spacing-2xl);
+    }
+}
+
+@media (max-width: 600px) {
+    .main-page {
+        padding: 0 0 var(--spacing-3xl);;
+    } 
+
+    .main-page__top-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: var(--spacing-4xl);
+        padding: 20px;
+        width: 100vw; 
+        margin-left: calc(-50vw + 50%);
+        /* Скрываем скроллбар */
+        scrollbar-width: none; 
+        -ms-overflow-style: none;
+    }
+
+    .main-page__top-grid::-webkit-scrollbar {
+        display: none; /* Chrome/Safari/Edge */
+    }
+
+    /* Запрещаем карточкам сжиматься */
+    .main-page__top-grid > .movie-card {
+        flex: 0 0 auto;          /* Карточка не сжимается и не растягивается */
+        width: 224px;            /* Фиксированная ширина карточки (подгони под себя) */        
+    }
+}
+

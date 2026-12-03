@@ -1,0 +1,56 @@
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    transition: opacity .2s;
+    padding-left: var(--spacing-sm);
+}
+
+.logo:hover,
+.logo:focus-visible {
+    opacity: 0.8;
+}
+
+.logo__image {
+    height: 32px; 
+    width: auto; /* Ширина подстроится */
+    object-fit: contain; /* Сохраняет пропорции */
+}
+
+.logo__text-svg {
+    display: block;
+    height: 21px; /* Высота из viewBox */
+    width: auto;
+}
+
+/* Цвет текста */
+.logo--white .logo__text-svg {
+    color: var(--color-text-white);
+}
+
+.logo--dark .logo__text-svg {
+    color: var(--color-text-black);
+}
+
+@media (max-width: 1024px) {
+    .logo__image {
+        height: 28px;
+    }
+
+    .logo__text-svg {
+        height: 17px;
+    }
+}
+
+@media (max-width: 375px) {
+    .logo__image {
+        height: 18px;
+    }
+
+    .logo__text-svg {
+        height: 12px;
+    }
+}
+
+
+

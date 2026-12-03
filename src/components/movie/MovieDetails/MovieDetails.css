@@ -1,0 +1,178 @@
+.movie-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;    
+}
+
+/* Левая часть */
+.movie-details__content {
+    display: flex;
+    flex-direction: column;
+    max-width: 580px;
+
+    padding-bottom: 48px;/* Lkz PP 48px - Подгонка под макет. Блок hero__content по вспомогательной оси располагается выше середины!!!*/
+    max-height: 552px; /* Ограничиваем высоту (как у постера) */
+    min-width: 0; /* Чтобы текст не выходил за пределы */
+    gap: var(--spacing-6xl);
+    flex: 1;
+}
+
+.movie-details__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.movie-details__title {
+    /* Обрезаем заголовок до 2 строк с точками */
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Количество строк. Для Webkit (Chrome, Safari, Edge) */
+    line-clamp: 2;         /* Стандартное (для Firefox) */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
+    font-size: var(--font-size-2xl);
+    line-height: 56px;
+    font-weight: var(--font-weight-fat);
+    color: var(--color-text-white);  
+    word-wrap: break-word;  /* Защита от вылезания текста, возможно избыточно */    
+}
+
+.movie-details__plot {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    line-height: 32px;
+    color: var(--color-text-white-70); 
+    max-height: 180px; /* Ограничиваем высоту */
+    overflow-y: auto; /* Вертикальная прокрутка, если текст не влезает */ 
+    /* padding-right: var(--spacing-sm); -Чтобы скроллбар не прилипал к тексту */
+    word-wrap: break-word;  /* Защита от вылезания текста, возможно избыточно */ 
+    /* Визуально скрываем скроллбар  */
+    scrollbar-width: none;   /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+
+/* Стилизация скроллбара (опционально, для Webkit-браузеров) */
+.movie-details__plot::-webkit-scrollbar {
+    display: none;
+    width: 6px; /* ??? */
+}
+
+.movie-details__plot::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.movie-details__plot::-webkit-scrollbar-thumb {
+    background-color: var(--color-text-white-50);
+    border-radius: 3px;
+}
+
+.movie-details__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+}
+
+.movie-details__favorite-btn--active svg {
+    color: var(--color-text-hover);
+}
+
+.movie-details__favorite-btn,
+.movie-details__refresh-btn {
+    background-color: var(--color-bg-btn-icon);
+    border: 1px solid var(--color-border-black-40);
+}
+
+.movie-details__favorite-btn:hover,
+.movie-details__refresh-btn:hover,
+.movie-details__favorite-btn:focus-visible,
+.movie-details__refresh-btn:focus-visible {
+    background-color: var(--color-bg-btn-secondary-hover); 
+}
+
+/* Правая часть (постер) */
+.movie-details__poster-container {
+    flex: 1; /* Занимает оставшееся место */
+    max-width: 680px; /* Не больше половины ширины */
+    height: auto;
+    max-height: 552px; /* Высота как у всего блока */
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.movie-details__poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+    
+}
+
+@media (max-width: 1400px) {
+    .movie-details__content {
+        gap: var(--spacing-4xl);
+    }
+
+    .movie-details__title {
+        font-size: var(--font-size-xl);
+        line-height: 48px;
+    }
+
+    .movie-details__plot {
+        font-size: var(--font-size-2md);
+        line-height: 28px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .movie-details__title {
+        font-size: var(--font-size-2lg);
+        line-height: 40px;
+    }
+
+    .movie-details__plot {
+        font-size: var(--font-size-md);
+        line-height: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .movie-details {
+        flex-direction: column-reverse;
+    }
+
+    .movie-details__content,
+    .movie-details__poster-container {
+        max-width: 100%;   
+    }
+
+    .movie-details__poster-container {
+        flex: none; /* Отключаем растяжение */
+        max-height: 350px;
+        margin: 0 auto; /* Центрируем */
+    } 
+    
+    .movie-details__content {
+        padding-bottom: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .movie-details__content {
+        gap: var(--spacing-3xl);
+    }
+    .movie-details__info {
+        gap: var(--spacing-md);
+    }
+
+    .movie-details__title {
+        font-size: var(--font-size-lg);
+        line-height: 32px;
+    }
+    .movie-details__poster-container {
+        max-height: 234px;
+    }
+}

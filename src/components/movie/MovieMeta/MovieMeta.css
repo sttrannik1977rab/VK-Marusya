@@ -1,0 +1,95 @@
+.movie-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    color: var(--color-text-white-70);   
+}
+
+/* Плашка рейтинга (общая) */
+.movie-meta__rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-white);
+    font-weight: var(--font-weight-fat); 
+    flex-shrink: 0;
+}
+
+/* Цвет заливки плашки в зависимости от рейтинга*/
+.movie-meta__rating--veryHigh {
+    background-color: var(--color-bg-veryHigh-rating);
+}
+
+.movie-meta__rating--high {
+    background-color: var(--color-bg-high-rating);
+}
+
+.movie-meta__rating--normal {
+    background-color: var(--color-bg-normal-rating);
+}
+
+.movie-meta__rating--low {
+    background-color: var(--color-bg-low-rating);
+}
+
+/* Звездочка (цвет задаем через CSS, размер — через пропс в Icon) */
+.movie-meta__star {
+    color: var(--color-text-white); 
+}
+
+/* ВАРИАНТ DEFAULT (для HeroSection — крупный) */
+.movie-meta--default {
+    font-size: var(--font-size-md);
+    line-height: 24px;
+}
+.movie-meta--default .movie-meta__rating {
+    width: 70px;
+    height: 32px;
+    font-size: var(--font-size-md);
+    line-height: 24px;
+}
+
+/* ВАРИАНТ SMALL (для поиска и карточек — мелкий) */
+.movie-meta--small {
+    font-size: var(--font-size-sm);
+    line-height: 20px;
+}
+
+.movie-meta--small .movie-meta__rating {
+    width: 47px;
+    height: 20px;
+    font-size: var(--font-size-xs);
+    line-height: 16px;
+}
+
+.movie-meta__info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    /* Горизонтальный скролл (без переноса) */
+    overflow-x: auto;        /* Только overflow-x */
+    white-space: nowrap;     /* Не переносим */
+    max-width: 100%;         /* Не выходим за пределы */
+    /* Визуально скрываем скроллбар  */
+    scrollbar-width: none;   /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+
+.movie-meta__info::-webkit-scrollbar {
+    display: none;           /* Скрываем скроллбар (Chrome/Safari/Edge) */
+}
+
+@media (max-width: 1400px) {
+    .movie-meta--default {
+        font-size: var(--font-size-2sm);
+    } 
+}
+
+@media (max-width: 1024px) {
+    .movie-meta--default {
+        font-size: var(--font-size-sm);
+        line-height: 20px;
+    }
+}

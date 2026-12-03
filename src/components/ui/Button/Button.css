@@ -1,0 +1,137 @@
+/* Базовые стили для всех кнопок */
+
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: var(--spacing-lg); 
+    padding: var(--spacing-lg) var(--spacing-5xl); 
+    height: 56px; /* Страховка */
+    border-radius: var(--radius-2xl);
+    background-color: inherit;
+    border: none;
+    outline: none;
+    border-bottom: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    color: inherit;
+}
+
+.button > svg {
+    flex-shrink: 0;
+}
+
+/* ВАРИАНТЫ (переопределяют то, что нужно) */
+
+.button--primary,
+.button--secondary {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-fat);
+    line-height: 24px;
+}
+
+.button--secondary,
+.button--icon {
+    border: 1px solid var(--color-border-black-40);
+    color: var(--color-text-white);
+}
+/* Primary (синяя) */
+.button--primary {
+    background-color: var(--color-bg-btn-primary);
+    color: var(--color-text-white);
+}
+
+/* Secondary (темно-серая) */
+.button--secondary {
+    background-color: var(--color-bg-btn-secondary);    
+}
+
+/* Icon (овальная для иконок, без текста) */
+.button--icon {
+    gap: 0;
+    width: 68px; /* страховка */
+    padding: var(--spacing-lg) 22px;
+    background-color: var(--color-bg-btn-icon);    
+}
+
+/* Transparent (голая кнопка) */
+.button--transparent {
+    background: transparent;
+    border-radius: 0;
+    border: none;
+    padding: 0;
+    height: max-content;
+}
+
+/* ХОВЕРЫ (для каждого варианта) */
+
+.button--primary:hover,
+.button--primary:focus-visible {
+    background-color: var(--color-bg-btn-primary-hover); /* Слегка светлее основного */
+}
+
+.button--secondary:hover,
+.button--secondary:focus-visible {
+    background-color: var(--color-bg-btn-secondary-hover);
+    border-color: var(--color-border-black);
+    color: var(--color-text-black);
+}
+
+.button--icon:hover,
+.button--icon:focus-visible {
+    background-color: var(--color-bg-btn-secondary);   /* Слегка светлее */
+    color: var(--color-border-hover);
+}
+
+.button--transparent:hover,
+.button--transparent:focus-visible {
+    color: var(--color-text-hover); /* Фиолетовый при наведении */
+}
+
+/* DISABLED (отключено) */
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button--primary:disabled {
+    background-color: var(--color-bg-btn-disabled-primary);
+    color: var(--color-text-white-50);
+    opacity: 1; /* Убираем стандартную прозрачность, цвет уже задан */
+}
+
+/* Для Secondary используем цвет из скриншота для disabled #747474 */
+.button--secondary:disabled {
+    background-color: var(--color-bg-btn-disabled-secondary);
+    border-color: var(--color-border-black-40);
+    color: var(--color-text-white-50);
+    opacity: 1;
+}
+
+@media (max-width: 1200px) {
+    .button--primary,
+    .button--secondary {
+        padding: var(--spacing-lg) var(--spacing-3xl);
+        flex-shrink: 1;
+    }
+
+    /* .button--primary {
+        width: 100%;
+    } */
+}
+
+/* @media (max-width: 768px) {
+    .button--primary:hover,
+    .button--secondary:hover,
+    .button--icon:hover,
+    .button--transparent:hover {
+        background-color: inherit; 
+        color: inherit;            
+        border-color: inherit;     
+    }
+} */
+
+
+

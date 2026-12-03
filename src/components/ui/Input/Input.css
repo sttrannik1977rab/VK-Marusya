@@ -1,0 +1,139 @@
+.input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+}
+
+/* БЛОК: input (визуальная оболочка) */
+.input {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 56px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent; /* Прозрачная рамка по умолчанию */
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* ЭЛЕМЕНТЫ БЛОКА: input */
+/* 1. Иконка */
+.input__icon {
+    position: absolute;
+    
+    left: var(--spacing-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    pointer-events: none; /* Клик проходит в инпут */
+}
+/* 2. Само поле ввода */
+.input__field {
+    padding: var(--spacing-lg);
+    width: 100%;
+    height: 100%;
+    background: transparent; /* Фон задается на родителе .input */
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+    font-size: var(--font-size-md);
+    line-height: 24px;
+}
+/* Если есть иконка, делаем отступ для текста внутри инпута */
+.input__icon ~ .input__field {
+    padding-left: var(--spacing-5xl);
+}
+
+/* МОДИФИКАТОРЫ БЛОКА: input */
+
+/* Темный вариант */
+.input--dark {
+    background-color: var(--color-bg-btn-secondary);
+}
+
+.input--dark .input__icon {
+    color: var(--color-text-white-50);
+}
+
+.input--dark .input__field::placeholder {
+    color: var(--color-text-white-50);
+;
+}
+
+.input--dark .input__field {
+    color: var(--color-text-white);
+}
+
+/* Светлый вариант */
+.input--light {
+    border-color: var(--color-border-black-40);
+}
+
+.input--light .input__icon {
+    color: var(--color-text-black-40);
+}
+
+.input--light .input__field::placeholder {
+    color: var(--color-text-black-40);
+}
+
+/* Состояние Hover/Focus */
+.input:hover,
+.input:focus-within {
+    border-color: var(--color-border-hover);
+}
+
+.input:hover .input__icon,
+.input:focus-within .input__icon {
+    color: var(--color-text-hover);
+}
+
+/* СОСТОЯНИЕ VALUE (когда в поле есть текст) */
+
+/* Темный вариант: иконка становится белой */
+.input--dark:has(.input__field:not(:placeholder-shown)) .input__icon {
+    color: var(--color-text-white); /* Белая иконка */
+}
+
+.input--dark:has(.input__field:not(:placeholder-shown)):hover,
+.input--dark:has(.input__field:not(:placeholder-shown)):focus-within {
+    border-color: transparent; 
+}
+
+/* Светлый вариант: иконка должна быть default */
+.input--light:has(.input__field:not(:placeholder-shown)) .input__icon {
+    color: var(--color-text-black-40);
+}
+
+.input--light:has(.input__field:not(:placeholder-shown)):hover,
+.input--light:has(.input__field:not(:placeholder-shown)):focus-within {
+    border-color: var(--color-border-black-40); 
+}
+
+/* Модификатор ошибки (красная рамка и красная иконка) */
+.input--error {
+    border-color: var(--color-border-error) !important;
+}
+.input--error .input__icon {
+    color: var(--color-border-error) !important; /* Красная иконка */
+}
+
+.input--error .input__field {
+    color: var(--color-text-black-40);
+}
+
+.input__error-text {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-error);
+    margin-top: calc(-1 * var(--spacing-md));
+}
+
+
+
+
+
+

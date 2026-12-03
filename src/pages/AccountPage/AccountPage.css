@@ -1,0 +1,239 @@
+.account-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-7xl);
+    padding: var(--spacing-7xl) 0 0;
+}
+
+.account-page__title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-fat);
+    line-height: 56px;
+}
+
+/* Вкладки */
+.account-page__tabs {
+    display: flex;
+    gap: var(--spacing-7xl);
+}
+
+.account-page__tab {
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s;
+}
+
+.account-page__tab--active {
+    border-bottom-color: var(--color-border-bottom);
+}
+
+.account-page__icon-heart {
+    width: 19px;
+    height: 20px;
+}
+
+.account-page__icon-person {
+    width: 16px;
+    height: 21px;
+}
+
+/* Контент вкладки */
+.account-page__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-7xl);
+}
+
+/* Список данных пользователя */
+.account-page__content-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4xl);
+    list-style: none;
+}
+
+.account-page__content-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.account-page__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--color-bg-50);
+    font-weight: var(--font-weight-fat);
+}
+
+.account-page__icon .icon {
+    width: 22px;
+    height: 18px;
+}
+
+.account-page__info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.account-page__info-point {
+    font-size: var(--font-size-md);
+    line-height: 24px;
+}
+
+/* Кнопка выхода */
+.account-page__logout__btn {
+    align-self: flex-start;
+}
+
+/* Пустое состояние */
+.account-page__empty {
+    color: var(--color-text-white-70);
+}
+
+.account-page__favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); 
+    gap: var(--spacing-7xl) var(--spacing-4xl); 
+    padding: 20px 0;
+    /* Вертикальный скролл */
+    max-height: 500px; /* Ограничиваем высоту */
+    overflow-y: auto;  /* Вертикальный скролл */
+}
+
+.account-page__favorites-grid::-webkit-scrollbar {
+    display: none; /* Chrome/Safari/Edge */
+}
+
+@media (max-width: 1400px) {
+    .account-page {
+        gap: var(--spacing-5xl);
+        padding: var(--spacing-5xl) 0 0;
+    }
+
+    .account-page__title {
+        font-size: var(--font-size-xl);
+        line-height: 48px;
+    }
+
+    .account-page__tabs {
+        gap: var(--spacing-4xl);
+    }
+
+    .account-page__content {
+        gap: var(--spacing-5xl);
+    }
+
+    .account-page__favorites-grid {
+        gap: var(--spacing-6xl) var(--spacing-3xl); 
+    }
+}
+
+@media (max-width: 1200px) {
+    .account-page__favorites-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--spacing-5xl) var(--spacing-3xl);
+    }
+}
+
+@media (max-width: 1024px) {
+    .account-page {
+        gap: var(--spacing-4xl);
+        padding: var(--spacing-4xl) 0 0;
+    }
+
+    .account-page__title {       
+        font-size: var(--font-size-2lg);
+        line-height: 40px;
+    }
+
+    .account-page__tabs {
+        gap: var(--spacing-3xl);
+    }
+
+    .account-page__content {
+        gap: var(--spacing-4xl);
+    }
+
+    .account-page__favorites-grid {
+        grid-template-columns: repeat(3, 1fr); 
+        gap: var(--spacing-4xl) var(--spacing-2xl);
+    }
+}
+
+@media (max-width: 768px) {
+    .account-page {
+        padding: var(--spacing-2xl) 0 0;
+    }
+
+    .account-page__tabs {
+        gap: var(--spacing-2xl);
+    }
+
+    .account-page__favorites-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-3xl) var(--spacing-2xl);
+    }
+}
+
+@media (max-width: 600px) {
+    .account-page__favorites-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: var(--spacing-4xl);
+        padding: 20px;
+        width: 100vw; 
+        margin-left: calc(-50vw + 50%);
+        /* ОТМЕНЯЕМ вертикальный скролл */
+        overflow-y: visible; /* Убираем вертикальный скролл */
+        max-height: none;    /* Убираем ограничение высоты */
+        /* Скрываем скроллбар */
+        scrollbar-width: none; 
+        -ms-overflow-style: none;
+    }
+
+    .account-page__favorites-grid::-webkit-scrollbar {
+        display: none; /* Chrome/Safari/Edge */
+    }
+
+    /* Запрещаем карточкам сжиматься */
+    .account-page__favorites-grid > .movie-card {
+        flex: 0 0 auto;          /* Карточка не сжимается и не растягивается */
+        width: 224px;            /* Фиксированная ширина карточки (подгони под себя) */        
+    }
+
+    .account-page__logout__btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .account-page {
+        padding: var(--spacing-lg) 0 0;
+    }
+
+    .account-page__title {       
+        font-size: var(--font-size-lg);
+        line-height: 32px;
+    }
+
+    .account-page__icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .account-page__info-point {
+        font-size: var(--font-size-sm);
+        line-height: 20px;
+        color: var(--color-text-white-50);
+    }
+
+    .account-page__info-details {
+        font-size: var(--font-size-md);
+        line-height: 24px;
+    }
+}

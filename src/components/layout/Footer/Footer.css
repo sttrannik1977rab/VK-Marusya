@@ -1,0 +1,90 @@
+.footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--spacing-4xl) 0;
+    margin-top: auto;
+}
+
+/* Список соцсетей (flex-контейнер) */
+.footer__socials {
+    display: flex;
+    gap: var(--spacing-2xl); /* 16px между иконками */
+    list-style: none; /* Убираем маркеры списка */
+    padding: 0;
+    margin: 0;
+}
+
+/* Ссылка (рамка, размер, скругление) */
+.footer__social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: var(--radius-md);
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.2s;
+}
+
+.footer__social-link:hover,
+.footer__social-link:focus-visible {
+    color: var(--color-text-hover);
+}
+
+/* ИНДИВИДУАЛЬНЫЕ РАЗМЕРЫ ИКОНОК (ДЕСКТОП) */
+/* VK */
+.footer__social-icon--vk {
+    width: 19px;
+    height: 11px;
+}
+
+/* YouTube */
+.footer__social-icon--youtube {
+    width: 16px;
+    height: 12px;
+}
+
+/* OK */
+.footer__social-icon--ok {
+    width: 11px;
+    height: 18px;
+}
+
+/* Telegram */
+.footer__social-icon--telegram {
+    width: 17px;
+    height: 14px;
+}
+
+@media (max-width: 400px) {
+    .footer {
+        justify-content: flex-start;
+        padding: var(--spacing-2xl) 0;
+    }
+    .footer__social-link {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Уменьшаем иконки (пропорционально) */
+    .footer__social-icon--vk {
+        width: 12px;
+        height: 7px;
+    }
+
+    .footer__social-icon--youtube {
+        width: 10px;
+        height: 7px;
+    }
+
+    .footer__social-icon--ok {
+        width: 7px;
+        height: 12px;
+    }
+
+    .footer__social-icon--telegram {
+        width: 11px;
+        height: 9px;
+    }
+}

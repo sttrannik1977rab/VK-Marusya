@@ -1,0 +1,138 @@
+/* Обертка для видео */
+.trailer-modal__video-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9; /* Пропорции (десктоп) */
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.trailer-modal__hover-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: transparent; /*  Прозрачный */
+    z-index: 5; /* Поверх iframe, но ниже кнопок */
+}
+
+/* Оверлей (серый фон + лоадер), пока видео не готово */
+.trailer-modal__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-bg-overlay-dark); /* Серый (как в макете) */
+    z-index: 100; /* Поверх iframe */
+}
+
+/* Контейнер для плеера (заполняет обертку) */
+.trailer-modal__player {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.trailer-modal__player iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Кнопка Play (по центру) */
+.trailer-modal__play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: var(--color-bg);
+    color: #000;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.trailer-modal__icon-play,
+.trailer-modal__icon-pause {
+    display: block;
+    margin: 0;
+}
+
+.trailer-modal__icon-play {
+    width: 25px;
+    height: 31px;
+    transform: translateX(4px);
+}
+
+.trailer-modal__icon-pause {
+    width: 20px;
+    height: 30px;
+}
+
+
+
+/* Название фильма (внизу) */
+.trailer-modal__title-wrap {
+    position: absolute;
+    bottom: 24px;
+    left: 20px;
+    right: 20px;
+    max-width: 920px;
+    height: 80px;
+    padding: var(--spacing-2xl) var(--spacing-4xl);
+    background-color: var(--color-bg-overlay-text);
+    z-index: 10;
+    
+}
+
+.trailer-modal__title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-fat);
+}
+
+@media (max-width: 1200px) {
+    .trailer-modal__title {
+        font-size: var(--font-size-2md);
+        line-height: 28px;
+    }
+}
+
+/* Мобилка (≤ 768px) */
+@media (max-width: 768px) {
+    .trailer-modal__play-btn {
+        width: 64px;
+        height: 64px;
+    }
+
+    .trailer-modal__icon-play {
+        width: 15px;
+        height: 18px;
+        transform: translateX(2px);
+    }
+
+    .trailer-modal__icon-pause {
+        width: 12px;
+        height: 18px;
+    }
+
+    .trailer-modal__title-wrap {
+        left: 0;
+        right: 0;
+        bottom: -96px;
+        height: 96px;
+        background-color: transparent;
+        z-index: 1000;
+    }
+}

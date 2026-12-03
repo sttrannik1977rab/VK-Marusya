@@ -1,0 +1,53 @@
+/* Базовый стиль */
+.close-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--color-bg);
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s, background-color 0.2s;
+    flex-shrink: 0;
+    z-index: 10;
+}
+
+.close-button:hover {
+    opacity: 0.9;
+}
+
+/* Размеры круга */
+.close-button--none {
+    width: auto;
+    height: auto;
+    background-color: transparent;
+    border-radius: 0;
+}
+
+.close-button--small {
+    width: 32px;
+    height: 32px;
+}
+
+.close-button--medium {
+    width: 40px;
+    height: 40px;
+}
+
+.close-button--large {
+    width: 48px;
+    height: 48px;
+}
+
+/* Цвет иконки (по умолчанию черный на белом фоне) */
+.close-button .icon {
+    color: var(--color-text-black);
+}
+
+/* Для варианта без круга (например, на адаптиве в авторизации) */
+.close-button--none .icon {
+    color: var(--color-text-white); 
+}
+
+
+    
